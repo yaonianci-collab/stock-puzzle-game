@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>K线大玩家 - 顶级交易员实战训练营</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <!-- 登录页 -->
+    <section id="loginPage" class="page glass">
+      <div class="login-box">
+        <div class="brand-logo">
+          <div class="logo-bar"></div>
+          <div class="logo-bar"></div>
+          <div class="logo-bar"></div>
+        </div>
+        <h1 class="brand-title">K线大玩家</h1>
+        <p class="subtitle">顶级交易员实战训练营</p>
+        
+        <div class="input-group">
+          <div class="input-wrapper">
+            <input type="text" id="username" placeholder="交易员代号 (2-5字)" maxlength="5">
+            <button id="btnRandomName" class="icon-inner-btn" title="系统分配名字">🎲</button>
+          </div>
+          <input type="password" id="password" placeholder="请输入密码">
+          <button id="btnLogin" class="btn-primary">进入训练场</button>
+        </div>
+        <p class="login-tip">记录将保存在本地浏览器</p>
+      </div>
+    </section>
+
+    <!-- 首页 / 板块选择 -->
+    <section id="mapPage" class="page glass" hidden>
+      <header class="topbar">
+        <div class="user-info-bar">
+          <div class="user-meta">
+            <div class="user-row">
+              <span id="displayUsername">加载中...</span>
+              <button id="btnLogout" class="btn-exit-tiny">退出</button>
+            </div>
+            <div class="ladder-pill">天梯积分: <strong id="totalLadderPoints">0</strong></div>
+          </div>
+          <div class="brand-wrapper">
+            <div class="brand-logo scale-xs">
+              <div class="logo-bar"></div>
+              <div class="logo-bar"></div>
+              <div class="logo-bar"></div>
+            </div>
+            <h1 class="brand-title" style="font-size: 22px;">K线大玩家</h1>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <button id="btnHistoryOpen" class="pill-btn">📜 测评记录</button>
+          <button id="btnLeaderboardOpen" class="pill-btn">🏆 大神榜</button>
+        </div>
+        <p class="subtitle">选择板块开始实战复盘训练</p>
+      </header>
+      
+      <div id="sectorGrid" class="sector-grid"></div>
+
+      <div class="home-actions">
+        <div class="intensity-group">
+          <span class="intensity-label">🎯 训练强度设定:</span>
+          <select id="intensitySelect">
+            <option value="low">初级 (10轮)</option>
+            <option value="normal" selected>进阶 (15轮)</option>
+            <option value="high">魔鬼 (20轮)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 记录页 -->
+    <section id="historyPage" class="page glass" hidden>
+      <header class="topbar">
+        <div class="user-info-bar">
+          <h2>测评记录</h2>
+          <button id="btnHistoryClose" class="pill-btn">返回</button>
+        </div>
+      </header>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- 大神榜 -->
+    <section id="leaderboardPage" class="page glass" hidden>
+      <header class="topbar">
+        <div class="user-info-bar">
+          <h2>大神榜</h2>
+          <button id="btnLeaderboardClose" class="pill-btn">返回</button>
+        </div>
+      </header>
+      <div id="leaderboardList" class="leaderboard-list"></div>
+    </section>
+
+    <!-- 游戏页 -->
+    <section id="gamePage" class="page glass" hidden>
+      <header class="topbar">
+        <div class="meta-cards">
+          <div class="meta-card"><span class="meta-label">板块</span><strong id="levelName">-</strong></div>
+          <div class="meta-card"><span class="meta-label">进度</span><strong id="roundInfo">0/0</strong></div>
+          <div class="meta-card"><span class="meta-label">准确率</span><strong id="accuracyInfo">0%</strong></div>
+          <div class="meta-card"><span class="meta-label">积分</span><strong id="ladderPoints">0</strong></div>
+          <div class="meta-card"><span class="meta-label">用时</span><strong id="timerInfo">00:00</strong></div>
+          <div class="meta-card highlight"><span class="meta-label">倒计时</span><strong id="roundCountdown">-</strong></div>
+        </div>
+      </header>
+      <div class="chart-container-root" style="flex: 1; display: flex; flex-direction: column; position: relative;">
+        <div class="chart-wrap" style="flex: 1; background: #020617; border-radius: 20px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.1);">
+          <canvas id="chartCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+          <div id="hoverTip" class="hover-tip" hidden></div>
+        </div>
+        <div id="historyNav" class="history-nav"></div>
+        <div class="panel" style="padding: 15px 0;">
+          <p id="statusText" style="text-align: center; margin-bottom: 10px; color: #94a3b8; font-size: 14px;">准备就绪...</p>
+          <div class="actions">
+            <button id="btnUp" type="button" disabled>看涨</button>
+            <button id="btnDown" type="button" disabled>看跌</button>
+            <button id="btnReset" type="button">放弃</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 报告页 -->
+    <section id="reportPage" class="page glass" hidden>
+      <div id="reportCard" class="report-card">
+        <div class="report-inner">
+          <div class="report-header">
+            <div class="brand-mini">
+              <div class="brand-logo scale-sm">
+                <div class="logo-bar"></div>
+                <div class="logo-bar"></div>
+                <div class="logo-bar"></div>
+              </div>
+              <span class="brand-mini-title">K线大玩家</span>
+            </div>
+            <div class="badge-box"><span id="rankBadge">S</span></div>
+            <div class="title-group" style="text-align: center;">
+              <h2 id="rankName" style="font-size: 28px; margin: 10px 0 4px;">精英操盘手</h2>
+              <p style="color: #94a3b8; font-size: 14px;">实战复盘 · 个人战绩报告</p>
+            </div>
+          </div>
+          <div class="main-stats">
+            <div class="stat-item"><label class="meta-label">准确率</label><strong id="resAccuracy">0%</strong></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><label class="meta-label">获得积分</label><strong id="resLadderPoints">0</strong></div>
+          </div>
+          <div class="sub-stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+            <div class="meta-card"><span>用时</span><strong id="resTime">00:00</strong></div>
+            <div class="meta-card"><span>板块</span><strong id="resSectorName">-</strong></div>
+          </div>
+          <p id="resultSummary" class="report-comment"></p>
+          <div id="stockInfoMini" class="stock-info-box" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;"></div>
+          <div class="report-footer" style="display: flex; align-items: center; gap: 15px; margin-top: 30px;">
+            <div id="qrCodeContainer" class="report-qr-box" style="background: #fff; padding: 4px; border-radius: 8px; width: 64px; height: 64px;"></div>
+            <div class="footer-info">
+              <p class="scan-tip" style="font-size: 12px; font-weight: 700; color: #fff;">扫码复盘 挑战天梯</p>
+              <p class="brand-tag" style="font-size: 10px; color: #64748b;">POWERED BY K-MASTER AI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="actions report-actions" style="margin-top: 20px;">
+        <button id="btnSaveReport" class="btn-primary">保存海报</button>
+        <button id="btnReviewAnalysis" class="btn-secondary" style="background: rgba(255,255,255,0.1); color:#fff; padding: 15px; border-radius: 15px;">查看解析</button>
+        <button id="btnBackToMap" class="btn-ghost" style="color: #64748b; padding: 10px;">返回首页</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

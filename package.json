@@ -1,0 +1,10 @@
+{
+  "name": "stock-puzzle-game",
+  "version": "1.0.0",
+  "description": "A-Share Stock Price Prediction Puzzle Game",
+  "type": "module",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {}
+}
